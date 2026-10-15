@@ -36,7 +36,11 @@ jobs:
       # -severity high fails the job on high findings (gosec has no separate
       # "critical" level). test/ holds the manual test proxy, which uses a seeded
       # math/rand on purpose.
+      # The action's image ships an older Go with GOTOOLCHAIN=local, which cannot
+      # satisfy the go line in go.mod, so let it fetch the required toolchain.
       - name: gosec
         uses: securego/gosec@5eb1d104ef85ff2c905c877eb600e8c1dee33a22 # v2.30.0
+        env:
+          GOTOOLCHAIN: auto
         with:
           args: -severity high -exclude-dir=test ./...
